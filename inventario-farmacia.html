@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario de Farmacia</title>
+    <link rel="stylesheet" href="estilos-inventario.css">
+</head>
+<body>
+    <div class="contenedor">
+        <header class="cabecera">
+            <h1>Inventario de Farmacia</h1>
+            <p class="subtitulo">Sistema de gestión de medicamentos</p>
+        </header>
+
+        <main class="contenido-principal">
+            <section class="formulario-seccion">
+                <h2 id="formulario-titulo">Agregar medicamento</h2>
+                <form id="formulario-medicamento" class="formulario">
+                    <div class="grupo-formulario">
+                        <label for="nombre">Nombre del medicamento</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Ej: Paracetamol 500mg">
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="principio-activo">Principio activo</label>
+                        <input type="text" id="principio-activo" name="principio-activo" placeholder="Ej: Paracetamol">
+                    </div>
+                    <div class="grupo-formulario fila-doble">
+                        <div>
+                            <label for="cantidad">Cantidad</label>
+                            <input type="number" id="cantidad" name="cantidad" min="1" required placeholder="0">
+                        </div>
+                        <div>
+                            <label for="precio">Precio unitario (€)</label>
+                            <input type="number" id="precio" name="precio" min="0" step="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="lote">Número de lote</label>
+                        <input type="text" id="lote" name="lote" placeholder="Ej: L2024-001">
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="caducidad">Fecha de caducidad</label>
+                        <input type="date" id="caducidad" name="caducidad">
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="ubicacion">Ubicación en almacén</label>
+                        <input type="text" id="ubicacion" name="ubicacion" placeholder="Ej: Estante A3">
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="proveedor">Proveedor</label>
+                        <input type="text" id="proveedor" name="proveedor" placeholder="Nombre del proveedor">
+                    </div>
+                    <div class="botones-formulario">
+                        <button type="submit" class="btn btn-primario" id="btn-submit">Agregar medicamento</button>
+                        <button type="button" class="btn btn-secundario" id="btn-cancelar" style="display: none;">Cancelar edición</button>
+                        <button type="reset" class="btn btn-secundario" id="btn-limpiar">Limpiar formulario</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="tabla-seccion">
+                <div class="tabla-cabecera">
+                    <h2>Medicamentos en inventario</h2>
+                    <div class="busqueda">
+                        <input type="search" id="busqueda" placeholder="Buscar medicamento..." class="input-busqueda">
+                    </div>
+                </div>
+                <div class="tabla-contenedor">
+                    <table class="tabla-inventario">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Principio activo</th>
+                                <th>Cantidad</th>
+                                <th>Precio (€)</th>
+                                <th>Lote</th>
+                                <th>Caducidad</th>
+                                <th>Ubicación</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla">
+                            <!-- Las filas se cargan desde la base de datos -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="pie">
+            <p>© 2025 Sistema de Inventario de Farmacia. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="inventario.js"></script>
+</body>
+</html>
